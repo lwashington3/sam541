@@ -1,0 +1,28 @@
+%! Package = sam541
+%! Author = Len Washington III
+%! Date = 08/28/2025
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sam541}[2025/08/28 A styling package for the class: SAM 541 - $CLASS_NAME.]
+
+\RequirePackage{kvoptions}
+
+\SetupKeyvalOptions{
+	family=sam,
+	prefix=sam@
+}
+
+\DeclareStringOption{title}
+\DeclareStringOption[Len Washington III]{author}
+\DeclareStringOption[\today]{date}
+\DeclareStringOption[{$CLASS_NAME}]{subject}
+\DeclareStringOption[{SAM 541}]{subjectCode}
+
+\ProcessKeyvalOptions*
+
+\RequirePackage[author=\sam@author,
+	title=\sam@title,
+	date=\sam@date,
+	subject=\sam@subject,
+	code=\sam@subjectCode
+]{iitacademics}
